@@ -57,27 +57,34 @@ require_once '../includes/header.php';
 <h1>Cadastro de aluno</h1>
 
 <?php if (!empty($erros)): ?>
-    <div class="erro">
+    <div class="alerta alerta-erro" role="alert">
         <?php foreach ($erros as $erro): ?><div><?= htmlspecialchars($erro) ?></div><?php endforeach; ?>
     </div>
 <?php endif; ?>
 
-<form method="POST" action="cadastro.php">
-    <label>Nome
-        <input type="text" name="nome" value="<?= htmlspecialchars($dados['nome']) ?>" required>
-    </label>
-    <label>E-mail
-        <input type="email" name="email" value="<?= htmlspecialchars($dados['email']) ?>" required>
-    </label>
-    <label>Senha (mínimo 6 caracteres)
-        <input type="password" name="senha" required>
-    </label>
-    <label>Confirmar senha
-        <input type="password" name="confirmar_senha" required>
-    </label>
-    <p><button type="submit">Cadastrar</button></p>
-</form>
-
-<p>Já tem conta? <a href="login.php">Entrar</a></p>
+<div class="form-card form-card-estreito">
+    <form method="POST" action="cadastro.php">
+        <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" value="<?= htmlspecialchars($dados['nome']) ?>" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" value="<?= htmlspecialchars($dados['email']) ?>" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+            <label for="senha">Senha (mínimo 6 caracteres)</label>
+            <input type="password" id="senha" name="senha" autocomplete="new-password" required>
+        </div>
+        <div class="form-group">
+            <label for="confirmar_senha">Confirmar senha</label>
+            <input type="password" id="confirmar_senha" name="confirmar_senha" autocomplete="new-password" required>
+        </div>
+        <div class="form-acoes">
+            <button type="submit" class="btn btn-primario">Cadastrar</button>
+        </div>
+    </form>
+    <p class="form-rodape">Já tem conta? <a href="login.php">Entrar</a></p>
+</div>
 
 <?php require_once '../includes/footer.php'; ?>

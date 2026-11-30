@@ -35,12 +35,16 @@ require_once '../includes/header.php';
 
 <h1>Confirmar exclusão</h1>
 
-<p>Tem certeza de que deseja excluir esta questão? Esta ação não pode ser desfeita.</p>
-<p><strong><?= htmlspecialchars($questao['pergunta']) ?></strong></p>
+<div class="form-card">
+    <p class="confirmacao-texto">Tem certeza de que deseja excluir esta questão? Esta ação não pode ser desfeita.</p>
+    <p class="confirmacao-item"><?= htmlspecialchars($questao['pergunta']) ?></p>
 
-<form method="POST" action="excluir.php?id=<?= $id ?>">
-    <a href="listar.php" class="btn">Cancelar</a>
-    <button type="submit">Sim, excluir questão</button>
-</form>
+    <form method="POST" action="excluir.php?id=<?= $id ?>">
+        <div class="form-acoes">
+            <a href="listar.php" class="btn">Cancelar</a>
+            <button type="submit" class="btn btn-perigo">Sim, excluir questão</button>
+        </div>
+    </form>
+</div>
 
 <?php require_once '../includes/footer.php'; ?>

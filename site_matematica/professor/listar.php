@@ -14,50 +14,55 @@ $mensagem = $_GET['msg'] ?? '';
 require_once '../includes/header.php';
 ?>
 
-<h1>Questões</h1>
+<div class="topo-pagina">
+    <h1>Questões</h1>
+    <a href="cadastrar.php" class="btn btn-primario">Nova questão</a>
+</div>
 
 <?php if ($mensagem === 'cadastrado'): ?>
-    <div class="sucesso">Questão cadastrada com sucesso!</div>
+    <div class="alerta alerta-sucesso">Questão cadastrada com sucesso!</div>
 <?php elseif ($mensagem === 'editado'): ?>
-    <div class="sucesso">Questão atualizada com sucesso!</div>
+    <div class="alerta alerta-sucesso">Questão atualizada com sucesso!</div>
 <?php elseif ($mensagem === 'excluido'): ?>
-    <div class="sucesso">Questão excluída.</div>
+    <div class="alerta alerta-sucesso">Questão excluída.</div>
 <?php endif; ?>
 
-<p><a href="cadastrar.php" class="btn">+ Nova questão</a></p>
-
 <?php if (empty($questoes)): ?>
-    <p>Nenhuma questão cadastrada.</p>
+    <div class="empty-state"><p>Nenhuma questão cadastrada.</p></div>
 <?php else: ?>
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>Pergunta</th>
-            <th>A</th>
-            <th>B</th>
-            <th>C</th>
-            <th>D</th>
-            <th>E</th>
-            <th>Correta</th>
-            <th>Ações</th>
-        </tr>
-        <?php foreach ($questoes as $q): ?>
+    <div class="tabela-wrap">
+        <table>
             <tr>
-                <td><?= $q['id'] ?></td>
-                <td><?= htmlspecialchars($q['pergunta']) ?></td>
-                <td><?= htmlspecialchars($q['alternativaA']) ?></td>
-                <td><?= htmlspecialchars($q['alternativaB']) ?></td>
-                <td><?= htmlspecialchars($q['alternativaC']) ?></td>
-                <td><?= htmlspecialchars($q['alternativaD']) ?></td>
-                <td><?= htmlspecialchars($q['alternativaE'] ?? '') ?></td>
-                <td><?= htmlspecialchars($q['resposta_correta']) ?></td>
-                <td>
-                    <a href="editar.php?id=<?= $q['id'] ?>">Editar</a>
-                    <a href="excluir.php?id=<?= $q['id'] ?>">Excluir</a>
-                </td>
+                <th>ID</th>
+                <th>Pergunta</th>
+                <th>A</th>
+                <th>B</th>
+                <th>C</th>
+                <th>D</th>
+                <th>E</th>
+                <th>Correta</th>
+                <th>Ações</th>
             </tr>
-        <?php endforeach; ?>
-    </table>
+            <?php foreach ($questoes as $q): ?>
+                <tr>
+                    <td><?= $q['id'] ?></td>
+                    <td class="pergunta"><?= fm($q['pergunta']) ?></td>
+                    <td><?= fm($q['alternativaA']) ?></td>
+                    <td><?= fm($q['alternativaB']) ?></td>
+                    <td><?= fm($q['alternativaC']) ?></td>
+                    <td><?= fm($q['alternativaD']) ?></td>
+                    <td><?= fm($q['alternativaE'] ?? '') ?></td>
+                    <td><span class="badge"><?= htmlspecialchars($q['resposta_correta']) ?></span></td>
+                    <td>
+                        <div class="acoes-tabela">
+                            <a href="editar.php?id=<?= $q['id'] ?>" class="btn btn-pequeno">Editar</a>
+                            <a href="excluir.php?id=<?= $q['id'] ?>" class="btn btn-pequeno btn-perigo-suave">Excluir</a>
+                        </div>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
+    </div>
 <?php endif; ?>
 
 <?php require_once '../includes/footer.php'; ?>

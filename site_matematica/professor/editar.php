@@ -73,42 +73,41 @@ require_once '../includes/header.php';
 <h1>Editar questão</h1>
 
 <?php if (!empty($erros)): ?>
-    <div class="erro">
+    <div class="alerta alerta-erro" role="alert">
         <?php foreach ($erros as $erro): ?><div><?= htmlspecialchars($erro) ?></div><?php endforeach; ?>
     </div>
 <?php endif; ?>
 
-<form method="POST" action="editar.php?id=<?= $id ?>">
-    <label>Pergunta
-        <textarea name="pergunta" required><?= htmlspecialchars($questao['pergunta']) ?></textarea>
-    </label>
-    <label>Alternativa A
-        <input type="text" name="alternativaA" value="<?= htmlspecialchars($questao['alternativaA']) ?>" maxlength="255" required>
-    </label>
-    <label>Alternativa B
-        <input type="text" name="alternativaB" value="<?= htmlspecialchars($questao['alternativaB']) ?>" maxlength="255" required>
-    </label>
-    <label>Alternativa C
-        <input type="text" name="alternativaC" value="<?= htmlspecialchars($questao['alternativaC']) ?>" maxlength="255" required>
-    </label>
-    <label>Alternativa D
-        <input type="text" name="alternativaD" value="<?= htmlspecialchars($questao['alternativaD']) ?>" maxlength="255" required>
-    </label>
-    <label>Alternativa E
-        <input type="text" name="alternativaE" value="<?= htmlspecialchars($questao['alternativaE'] ?? '') ?>" maxlength="255" required>
-    </label>
-    <label>Resposta correta
-        <select name="resposta_correta" required>
-            <?php foreach (['A', 'B', 'C', 'D', 'E'] as $letra): ?>
-                <option value="<?= $letra ?>" <?= $questao['resposta_correta'] === $letra ? 'selected' : '' ?>><?= $letra ?></option>
-            <?php endforeach; ?>
-        </select>
-    </label>
+<div class="form-card form-card-largo">
+    <form method="POST" action="editar.php?id=<?= $id ?>">
+        <div class="form-group">
+            <label for="pergunta">Pergunta</label>
+            <textarea id="pergunta" name="pergunta" required><?= htmlspecialchars($questao['pergunta']) ?></textarea>
+            <small class="dica-notacao">Para escrever uma matriz, use colchetes duplos: [[1 2 ; 3 4]] (elementos separados por espaço e linhas por ponto e vírgula).</small>
+        </div>
 
-    <p>
-        <a href="listar.php" class="btn">Cancelar</a>
-        <button type="submit">Salvar alterações</button>
-    </p>
-</form>
+        <?php foreach (['A', 'B', 'C', 'D', 'E'] as $letra): ?>
+            <div class="form-group">
+                <label for="alternativa<?= $letra ?>">Alternativa <?= $letra ?></label>
+                <input type="text" id="alternativa<?= $letra ?>" name="alternativa<?= $letra ?>" value="<?= htmlspecialchars($questao['alternativa' . $letra] ?? '') ?>" maxlength="255" required>
+            </div>
+        <?php endforeach; ?>
+
+        <div class="form-group">
+            <label for="resposta_correta">Resposta correta</label>
+            <select id="resposta_correta" name="resposta_correta" required>
+                <option value="">Selecione</option>
+                <?php foreach (['A', 'B', 'C', 'D', 'E'] as $letra): ?>
+                    <option value="<?= $letra ?>" <?= $questao['resposta_correta'] === $letra ? 'selected' : '' ?>><?= $letra ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+
+        <div class="form-acoes">
+            <a href="listar.php" class="btn">Cancelar</a>
+            <button type="submit" class="btn btn-primario">Salvar alterações</button>
+        </div>
+    </form>
+</div>
 
 <?php require_once '../includes/footer.php'; ?>

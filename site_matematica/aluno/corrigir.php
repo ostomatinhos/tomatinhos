@@ -51,25 +51,44 @@ require_once '../includes/header.php';
 
 <h1>Resultado</h1>
 
-<p>Acertos: <strong><?= $acertos ?></strong></p>
-<p>Erros (incluindo questões em branco): <strong><?= $erros ?></strong></p>
-<p>Nota (0 a 10): <strong><?= number_format($nota, 1, ',', '') ?></strong></p>
+<div class="resumo">
+    <div class="resumo-item">
+        <span class="resumo-valor"><?= $acertos ?></span>
+        <span class="resumo-rotulo">Acertos</span>
+    </div>
+    <div class="resumo-item">
+        <span class="resumo-valor"><?= $erros ?></span>
+        <span class="resumo-rotulo">Erros (inclui questões em branco)</span>
+    </div>
+    <div class="resumo-item resumo-item-destaque">
+        <span class="resumo-valor"><?= number_format($nota, 1, ',', '') ?></span>
+        <span class="resumo-rotulo">Nota de 0 a 10</span>
+    </div>
+</div>
 
-<h2>Gabarito</h2>
-<table>
-    <tr><th>#</th><th>Questão</th><th>Sua resposta</th><th>Resposta correta</th></tr>
-    <?php foreach ($resultados as $indice => $r): ?>
-        <tr>
-            <td><?= $indice + 1 ?></td>
-            <td><?= htmlspecialchars($r['pergunta']) ?></td>
-            <td class="<?= $r['marcada'] === $r['correta'] ? 'certa' : 'errada' ?>">
-                <?= $r['marcada'] !== '' ? htmlspecialchars($r['marcada']) : 'em branco' ?>
-            </td>
-            <td><?= htmlspecialchars($r['correta']) ?></td>
-        </tr>
-    <?php endforeach; ?>
-</table>
+<h2 class="titulo-secao">Gabarito</h2>
 
-<p><a href="prova1.php" class="btn">Fazer nova prova</a></p>
+<div class="tabela-wrap">
+    <table>
+        <tr><th>#</th><th>Questão</th><th>Sua resposta</th><th>Resposta correta</th></tr>
+        <?php foreach ($resultados as $indice => $r): ?>
+            <?php $acertou = $r['marcada'] === $r['correta']; ?>
+            <tr>
+                <td><?= $indice + 1 ?></td>
+                <td><?= fm($r['pergunta']) ?></td>
+                <td class="<?= $acertou ? 'certa' : 'errada' ?>">
+                    <?= $acertou ? '&#10003;' : '&#10007;' ?>
+                    <?= $r['marcada'] !== '' ? htmlspecialchars($r['marcada']) : 'em branco' ?>
+                </td>
+                <td><?= htmlspecialchars($r['correta']) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </table>
+</div>
+
+<div class="acoes-fim">
+    <a href="prova1.php" class="btn btn-primario">Fazer nova prova</a>
+    <a href="../index.php#aulas" class="btn">Voltar às aulas</a>
+</div>
 
 <?php require_once '../includes/footer.php'; ?>
